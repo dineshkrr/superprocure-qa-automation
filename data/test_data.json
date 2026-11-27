@@ -1,0 +1,12 @@
+{
+  "products": {
+    "primary_search": {
+      "keyword": "Blue Top",
+      "expected_name": "Blue Top",
+      "updated_quantity": 1
+    }
+  },
+  "exception_messages": {
+    "out_of_stock_banner": "Some items in your cart are no longer available."
+  }
+}
