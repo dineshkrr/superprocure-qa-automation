@@ -47,6 +47,16 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
+      - name: Validate test credentials
+        env:
+          TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+        run: |
+          if [ -z "$TEST_USER_EMAIL" ] || [ -z "$TEST_USER_PASSWORD" ]; then
+            echo "::error::Configure TEST_USER_EMAIL and TEST_USER_PASSWORD in repository Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
       - name: Install dependencies and Playwright Chromium
         run: |
           python -m pip install --upgrade pip

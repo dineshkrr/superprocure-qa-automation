@@ -1,3 +1,5 @@
+"""End-to-end cart persistence and unavailable-product scenarios."""
+
 import logging
 import pytest
 from playwright.sync_api import Page, Route
@@ -18,6 +20,7 @@ def test_e2e_cart_persistence_across_relogin(
     config,
     test_data: dict,
 ):
+    """Verify that the same product and quantity persist across re-login."""
     product = test_data["products"]["primary_search"]
     keyword = product["keyword"]
     expected_name = product["expected_name"]
@@ -57,6 +60,7 @@ def test_exception_product_becomes_unavailable_before_cart_return(
     config,
     test_data: dict,
 ):
+    """Verify the unavailable-item banner shown after a cart response is modified."""
     product = test_data["products"]["primary_search"]
     expected_name = product["expected_name"]
     updated_qty = product["updated_quantity"]
@@ -73,6 +77,7 @@ def test_exception_product_becomes_unavailable_before_cart_return(
     auth_page.logout()
 
     def mock_unavailable_cart_response(route: Route):
+        """Inject an unavailable-item banner into the live cart response."""
         logger.warning("Intercepting /view_cart response to simulate unavailable item='%s'", expected_name)
         response = route.fetch()
         body = response.text()
